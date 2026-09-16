@@ -1,0 +1,35 @@
+# Зависимости (ставятся из package.json / requirements.txt)
+**/node_modules/
+**/.venv/
+**/venv/
+
+# Билды и кэш
+**/.next/
+**/dist/
+**/__pycache__/
+**/*.pyc
+
+# Секреты — НИКОГДА в git
+**/.env
+**/.env.local
+**/.env.*.local
+!.env.example
+
+# Пользовательские файлы (они в Docker-томах, не в проекте)
+**/media/
+**/rotorsoft.db
+
+# Архивы для деплоя
+*.tar.gz
+
+# IDE и ОС
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Docker runtime
+**/certbot/conf/
+**/certbot/www/
+**/postgres_data/

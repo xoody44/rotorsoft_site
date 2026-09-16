@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rotor
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-rotor}
+      POSTGRES_DB: rotorsoft
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    env_file: .env
+    depends_on: [db]
+    volumes: [media:/app/media]
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://rotorsoft.ru}
+    env_file: .env
+    depends_on: [backend]
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - certbot_www:/var/www/certbot
+      - certbot_conf:/etc/letsencrypt
+    depends_on: [frontend, backend]
+    restart: unless-stopped
+  certbot:
+    image: certbot/certbot
+    volumes: [certbot_www:/var/www/certbot, certbot_conf:/etc/letsencrypt]
+volumes:
+  pgdata: {}
+  media: {}
+  certbot_www: {}
+  certbot_conf: {}
