@@ -2,11 +2,11 @@ fastapi==0.141.1
 SQLAlchemy==2.0.52
 pydantic[email]==2.13.4
 pydantic-settings==2.15.0
-python-multipart==0.0.20
-PyJWT==2.13.0
+python-multipart==0.0.31
+PyJWT==2.15.0
 passlib==1.7.4
 bcrypt==5.0.0
-fpdf2==2.8.2
+fpdf2==2.8.8
 httpx==0.28.1
 psycopg2-binary==2.9.12
 email-validator==2.2.0
